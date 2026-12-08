@@ -665,6 +665,23 @@
         padding: 18px 28px;
       }
 
+      /* Comprehensive achievement boxes: Blue-to-Green gradient left accent bar */
+      .grad-left-box {
+        position: relative;
+        overflow: hidden;
+        padding-left: 1.5rem !important;
+      }
+
+      .grad-left-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 5px;
+        background: linear-gradient(180deg, var(--bar-from, #2e74b5) 0%, var(--bar-to, #6ab569) 100%);
+      }
+
       /* Reduced motion accessibility */
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -1131,15 +1148,15 @@
                 </p>
 
                 <!-- Highlight Flagship Stat Card -->
-                <div class="mt-6 bg-white border border-hairline rounded-lg p-6">
+                <div
+                  class="mt-6 bg-white border border-hairline rounded-lg p-6 grad-left-box"
+                  style="--bar-from: #2E74B5; --bar-to: #2B88B4;"
+                >
                   <p class="text-[15px] text-graphite leading-relaxed">
                     Tháo gỡ vướng mắc <strong class="font-bold text-crimson tabular-nums"><span class="count-up" data-target="923" data-decimals="0">923</span>/1.338</strong> dự án, công trình, khu đất tồn đọng, chiếm <strong class="font-bold text-crimson tabular-nums"><span class="count-up" data-target="68.98" data-decimals="2" data-suffix="%">68,98%</span></strong>, khơi
                     thông nguồn vốn đăng ký đầu tư trên
                     <strong class="font-bold text-[#17469E] tabular-nums">484.769,41</strong> tỷ đồng
                   </p>
-                  <div class="mt-4 h-1.5 w-full bg-stoneTint rounded-full overflow-hidden" aria-hidden="true">
-                    <div class="meter-fill h-full bg-crimson rounded-full" style="--target-scale: 0.6898"></div>
-                  </div>
                 </div>
               </div>
 
@@ -1170,68 +1187,101 @@
 
             <!-- Remaining Comprehensive Achievements Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #2E74B5; --bar-to: #2B8BB4;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Triển khai <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="10" data-decimals="0">10</span> nhóm</strong> công nghệ chiến lược với <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="30" data-decimals="0">30</span> sản phẩm</strong> ưu tiên
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #2C86B4; --bar-to: #299AB3;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Hệ sinh thái khởi nghiệp đổi mới sáng tạo xếp thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="98" data-decimals="0">98</span></strong> toàn cầu theo StartupBlink
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #2A93B3; --bar-to: #27A6B2;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Đứng vị trí thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="2" data-decimals="0">2</span></strong> về Chỉ số đổi mới sáng tạo cấp địa phương
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #289FB2; --bar-to: #26ADB0;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Dự án Trung tâm Dữ liệu AI thu hút khoảng <strong class="font-bold text-crimson tabular-nums"><span class="count-up" data-target="2.1" data-decimals="1">2,1</span> tỷ USD</strong> tổng vốn đăng ký
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #26ABB1; --bar-to: #27AEA1;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Di dời, giải tỏa <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="3517" data-decimals="0">3.517</span></strong> căn nhà tạm bợ, nhà ven kênh rạch
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #27AEA0; --bar-to: #2BA98A;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Đưa <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="1027" data-decimals="0">1.027</span></strong> phòng học mới vào sử dụng
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 sm:col-span-2 lg:col-span-2 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 sm:col-span-2 lg:col-span-2 flex items-center grad-left-box"
+                style="--bar-from: #2AA98D; --bar-to: #3CAE7B;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Hơn <strong class="font-bold text-forest tabular-nums"><span class="count-up" data-target="10" data-decimals="0">10</span> triệu người</strong> được khám, sàng lọc và cập nhật dữ liệu quản lý sức khỏe, chiếm
                   <strong class="font-bold text-forest tabular-nums"><span class="count-up" data-target="78.45" data-decimals="2" data-suffix="%">78,45%</span></strong> dân số (tính đến ngày 24-11-2026); <strong class="font-bold text-forest tabular-nums"><span class="count-up" data-target="163" data-decimals="0">163</span>/163 bệnh viện</strong> triển khai bệnh án điện tử
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #3CAE7B; --bar-to: #4FB171;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Phát hiện và quy tập được <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="1177" data-decimals="0">1.177</span></strong> bộ hài cốt liệt sĩ (tính đến hết ngày 30-11-2026)
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #4DB172; --bar-to: #5CB36C;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Phát hiện, xử lý <strong class="font-bold text-crimson tabular-nums"><span class="count-up" data-target="6936" data-decimals="0">6.936</span> vụ</strong> với <strong class="font-bold text-crimson tabular-nums"><span class="count-up" data-target="19548" data-decimals="0">19.548</span> đối tượng</strong> có hành vi vi phạm pháp luật về ma túy
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #5BB36D; --bar-to: #68B568;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Tỷ lệ thu gom nước thải đô thị ước đạt <strong class="font-bold text-forest tabular-nums"><span class="count-up" data-target="52" data-decimals="0" data-suffix="%">52%</span></strong>
                 </p>
               </div>
 
-              <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+              <div
+                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                style="--bar-from: #65B469; --bar-to: #74B864;"
+              >
                 <p class="text-[15px] text-graphite leading-relaxed">
                   Đón, làm việc với hơn <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="100" data-decimals="0">100</span> đoàn</strong> quốc tế. Ký <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="5" data-decimals="0">5</span> bản ghi nhớ</strong>, thỏa thuận hợp tác với các
                   địa phương, đối tác quốc tế
