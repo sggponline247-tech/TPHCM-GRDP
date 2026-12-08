@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -198,7 +198,9 @@
 
       .stit-heading-serif {
         font-family: 'Playfair Display', Georgia, serif;
-        letter-spacing: 0.015em;
+        text-transform: none;
+        color: #121417;
+        letter-spacing: 0;
         word-spacing: normal;
         font-kerning: normal;
       }
@@ -253,22 +255,38 @@
       /* Stit1 hero section heading: royal blue backdrop, large bold rise-up text & animated growth icon */
       .stit1-banner {
         position: relative;
-        display: inline-flex;
+        display: flex;
+        width: 100%;
         align-items: center;
         gap: 1rem;
-        padding: 1.05rem 1.45rem;
+        padding: 1.15rem 1.45rem;
         border-radius: 0.65rem;
+        font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
         background: linear-gradient(110deg, #0f2c86 0%, #17469e 58%, #1e5fd6 100%);
         box-shadow:
           0 14px 32px -14px rgba(15, 44, 134, 0.45),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        text-shadow: 0 1px 2px rgba(7, 23, 66, 0.34);
         overflow: hidden;
+      }
+
+      .stit1-banner--cyan {
+        background: linear-gradient(110deg, #14869f 0%, #1ea2be 48%, #26b6d1 100%);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow:
+          0 14px 32px -14px rgba(13, 95, 118, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        text-shadow: 0 1px 3px rgba(7, 52, 70, 0.42);
+      }
+
+      .stit1-banner--cyan::after {
+        background: linear-gradient(90deg, #ffffff 0%, #ffe066 55%, rgba(255, 255, 255, 0.45) 100%);
       }
 
       @media (min-width: 640px) {
         .stit1-banner {
           gap: 1.25rem;
-          padding: 1.25rem 1.85rem;
+          padding: 1.35rem 1.85rem;
         }
       }
 
@@ -361,13 +379,16 @@
 
       .stit1-text-mask {
         display: block;
+        flex: 1 1 auto;
+        min-width: 0;
         overflow: hidden;
-        padding: 0.08em 0;
+        padding: 0.42em 0.05em 0.24em 0;
+        margin: -0.34em 0 -0.16em 0;
       }
 
       .stit1-rise-text {
         display: block;
-        transform: translateY(115%);
+        transform: translateY(125%);
         opacity: 0;
         will-change: transform, opacity;
         transition:
@@ -380,15 +401,11 @@
         opacity: 1;
       }
 
-      /* Resilient CSS/SVG editorial fallback backdrop if image is unavailable offline */
-      .media-fallback-skyline {
-        background: linear-gradient(135deg, #1b2838 0%, #2c3e50 48%, #7b4b2a 100%);
-      }
-      .media-fallback-urban {
-        background: linear-gradient(135deg, #1e2d40 0%, #344d67 60%, #4b6584 100%);
-      }
+      /* Transparent image wrappers (no colored backdrop behind photos) */
+      .media-fallback-skyline,
+      .media-fallback-urban,
       .media-fallback-cangio {
-        background: linear-gradient(135deg, #123c2c 0%, #1d5b44 55%, #2b6f78 100%);
+        background: transparent;
       }
 
       /* Focus accessibility */
@@ -682,6 +699,59 @@
         background: linear-gradient(180deg, var(--bar-from, #2e74b5) 0%, var(--bar-to, #6ab569) 100%);
       }
 
+      /* 5-Card Arched Infographic (Mục tiêu trọng tâm 2027) */
+      .goal-arch-item {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s var(--ease-editorial);
+      }
+
+      .goal-arch-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .goal-arch-card {
+        position: relative;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.25rem 1.1rem 2.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow:
+          0 16px 32px -12px rgba(8, 47, 73, 0.28),
+          0 4px 10px -2px rgba(8, 47, 73, 0.12);
+      }
+
+      @media (min-width: 1024px) {
+        .goal-arch-card {
+          height: 220px;
+          padding: 1.25rem 1rem 2.5rem;
+        }
+      }
+
+      .goal-arch-hex {
+        position: relative;
+        z-index: 3;
+        width: 62px;
+        height: 54px;
+        margin-top: -27px;
+        filter: drop-shadow(0 8px 12px rgba(8, 47, 73, 0.24));
+      }
+
+      .goal-arch-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        border: 3.5px solid #ffffff;
+        box-shadow: 0 4px 10px rgba(8, 47, 73, 0.26);
+      }
+
       /* Reduced motion accessibility */
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -731,7 +801,7 @@
       <!-- =================================================================== -->
       <!-- FULL COVER BANNER                                                   -->
       <!-- =================================================================== -->
-      <section id="bia" class="relative w-full bg-[#102B8B] overflow-hidden">
+      <section id="bia" class="relative w-full bg-transparent overflow-hidden">
         <img
           src="/assets/aistudio/TPHCM-GRDP-bia_a853b38f.jpg"
           alt="Lần đầu tiên thu ngân sách vượt 1 triệu tỷ đồng, GRDP đạt 2 con số — TPHCM tăng tốc với 27 chỉ tiêu cho năm 2027"
@@ -788,7 +858,7 @@
           <!-- Conference Hall Photo Aligned to Sapo Width -->
           <figure class="reveal-block mt-8 max-w-4xl mx-auto">
             <div
-              class="relative w-full overflow-hidden rounded-lg border border-hairline media-fallback-skyline"
+              class="relative w-full overflow-hidden rounded-lg bg-transparent"
             >
               <img
                 src="/assets/aistudio/dvd-8374-2250-8814.jpg_f2f052cf_f2f052cf.jpg"
@@ -822,7 +892,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-[#EEF4FC]">
           <!-- Section Heading -->
           <div class="mb-10 reveal-block">
-            <h2 class="stit1-banner uppercase font-sans font-extrabold text-white text-xl sm:text-3xl lg:text-[2.35rem] tracking-[0.03em] leading-[1.3] headline-balance">
+            <h2 class="stit1-banner uppercase font-extrabold text-white text-xl sm:text-3xl lg:text-[2.2rem] tracking-[0.025em] leading-[1.45] headline-balance">
               <span class="stit1-icon-box" aria-hidden="true">
                 <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none">
                   <rect class="stit1-growth-bar stit1-growth-bar--1" x="4" y="20" width="4.5" height="8" rx="1.2" fill="#7DD3FC" />
@@ -995,7 +1065,7 @@
 
           <figure class="reveal-block mt-10">
             <div
-              class="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden border-y border-hairline media-fallback-urban"
+              class="relative w-screen left-1/2 -translate-x-1/2 overflow-hidden bg-transparent"
             >
               <img
                 src="/assets/aistudio/HH_2aeb211f.jpg"
@@ -1139,8 +1209,8 @@
 
           <!-- Phát triển toàn diện về nhiều mặt (13 items + Editorial Photo) -->
           <div class="reveal-block mt-14 pt-12 border-t border-hairline">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
-              <div class="lg:col-span-7">
+            <div class="grid grid-cols-1 lg:grid-cols-[11fr_13fr] gap-6 lg:gap-8 items-center mb-5">
+              <div class="space-y-4">
                 <p class="text-[15.5px] text-graphite leading-relaxed max-w-prose">
                   Bên cạnh sự tăng trưởng về kinh tế, đầu tư, trong năm 2026, TPHCM đạt được sự phát
                   triển toàn diện về nhiều mặt: giáo dục, y tế, văn hoá, an sinh xã hội, an ninh -
@@ -1149,7 +1219,7 @@
 
                 <!-- Highlight Flagship Stat Card -->
                 <div
-                  class="mt-6 bg-white border border-hairline rounded-lg p-6 grad-left-box"
+                  class="bg-white border border-hairline rounded-lg p-5 grad-left-box"
                   style="--bar-from: #2E74B5; --bar-to: #2B88B4;"
                 >
                   <p class="text-[15px] text-graphite leading-relaxed">
@@ -1158,12 +1228,39 @@
                     <strong class="font-bold text-[#17469E] tabular-nums">484.769,41</strong> tỷ đồng
                   </p>
                 </div>
+
+                <div
+                  class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                  style="--bar-from: #2D7EB5; --bar-to: #2B8EB4;"
+                >
+                  <p class="text-[15px] text-graphite leading-relaxed">
+                    Triển khai <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="10" data-decimals="0">10</span> nhóm</strong> công nghệ chiến lược với <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="30" data-decimals="0">30</span> sản phẩm</strong> ưu tiên
+                  </p>
+                </div>
+
+                <div
+                  class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                  style="--bar-from: #2C88B4; --bar-to: #299AB3;"
+                >
+                  <p class="text-[15px] text-graphite leading-relaxed">
+                    Hệ sinh thái khởi nghiệp đổi mới sáng tạo xếp thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="98" data-decimals="0">98</span></strong> toàn cầu theo StartupBlink
+                  </p>
+                </div>
+
+                <div
+                  class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
+                  style="--bar-from: #2A93B3; --bar-to: #27A6B2;"
+                >
+                  <p class="text-[15px] text-graphite leading-relaxed">
+                    Đứng vị trí thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="2" data-decimals="0">2</span></strong> về Chỉ số đổi mới sáng tạo cấp địa phương
+                  </p>
+                </div>
               </div>
 
               <!-- Editorial Image -->
-              <div class="lg:col-span-5">
+              <div>
                 <figure>
-                  <div class="relative aspect-[4/3] overflow-hidden rounded-lg border border-hairline media-fallback-urban">
+                  <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-transparent">
                     <img
                       src="/assets/aistudio/TP_HCM_-_a_nh_Hoa_ng_Trie__u_6_637f14b1_637f14b1.jpg"
                       alt="Trục đường Lê Lợi hướng về Nhà hát Thành phố và không gian trung tâm đô thị TPHCM"
@@ -1187,33 +1284,6 @@
 
             <!-- Remaining Comprehensive Achievements Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div
-                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
-                style="--bar-from: #2E74B5; --bar-to: #2B8BB4;"
-              >
-                <p class="text-[15px] text-graphite leading-relaxed">
-                  Triển khai <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="10" data-decimals="0">10</span> nhóm</strong> công nghệ chiến lược với <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="30" data-decimals="0">30</span> sản phẩm</strong> ưu tiên
-                </p>
-              </div>
-
-              <div
-                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
-                style="--bar-from: #2C86B4; --bar-to: #299AB3;"
-              >
-                <p class="text-[15px] text-graphite leading-relaxed">
-                  Hệ sinh thái khởi nghiệp đổi mới sáng tạo xếp thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="98" data-decimals="0">98</span></strong> toàn cầu theo StartupBlink
-                </p>
-              </div>
-
-              <div
-                class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
-                style="--bar-from: #2A93B3; --bar-to: #27A6B2;"
-              >
-                <p class="text-[15px] text-graphite leading-relaxed">
-                  Đứng vị trí thứ <strong class="font-bold text-[#17469E] tabular-nums"><span class="count-up" data-target="2" data-decimals="0">2</span></strong> về Chỉ số đổi mới sáng tạo cấp địa phương
-                </p>
-              </div>
-
               <div
                 class="bg-white border border-hairline rounded-lg p-5 flex items-center grad-left-box"
                 style="--bar-from: #289FB2; --bar-to: #26ADB0;"
@@ -1307,76 +1377,66 @@
       <!-- =================================================================== -->
       <!-- SECTION 03: KHÓ KHĂN, HẠN CHẾ & GIẢI PHÁP KHẮC PHỤC                 -->
       <!-- =================================================================== -->
-      <section id="kho-khan" class="py-14 md:py-20 border-b border-hairline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="kho-khan" class="bg-transparent border-b border-hairline overflow-x-clip">
+        <div class="bg-[#EEF4FB] py-14 md:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="max-w-4xl mb-10 reveal-block">
             <h2 class="stit-heading stit-heading-serif text-2xl sm:text-3xl headline-balance">
-              <span class="stit-line" aria-hidden="true"></span>
-              <span>Khó khăn, hạn chế</span>
+              <span class="inline-block pb-2 border-b-[3px] border-[#17469E]">Khó khăn, hạn chế</span>
             </h2>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <!-- Left 7 Columns: Quantitative Gaps + All 7 Verbatim Bullet Points -->
-            <div class="lg:col-span-7 space-y-6 reveal-block">
-              <!-- 2 Quantitative Shortfall Cards -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Huy động vốn đầu tư toàn xã hội ước chiếm 23,9% GRDP, thấp hơn mục tiêu khoảng 30%
-                  </p>
-                </div>
-
-                <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Tỷ lệ đóng góp của năng suất các nhân tố tổng hợp vào tăng trưởng GRDP ước đạt 54,3%,
-                    thấp hơn mục tiêu khoảng 60%
-                  </p>
-                </div>
+            <!-- Left 7 Columns: Unified 7 Verbatim Bottleneck Cards -->
+            <div class="lg:col-span-7 space-y-3 reveal-block">
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Huy động vốn đầu tư toàn xã hội ước chiếm 23,9% GRDP, thấp hơn mục tiêu khoảng 30%
+                </p>
               </div>
 
-              <!-- Structured List of All 5 Institutional & Urban Bottlenecks -->
-              <div class="bg-white border border-hairline rounded-lg divide-y divide-hairline">
-                <div class="p-5 flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amberInk/75 mt-2 shrink-0" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Chậm cụ thể hóa cơ chế, chính sách và tháo gỡ vướng mắc cho các dự án
-                  </p>
-                </div>
-                <div class="p-5 flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amberInk/75 mt-2 shrink-0" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Chưa kịp thời ban hành một số văn bản thi hành Luật Phát triển đô thị và xử lý văn
-                    bản sau sắp xếp đơn vị hành chính
-                  </p>
-                </div>
-                <div class="p-5 flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amberInk/75 mt-2 shrink-0" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Chưa đồng bộ trong phân cấp, ủy quyền, bố trí nhân lực, liên thông dữ liệu và phối
-                    hợp giải quyết thủ tục
-                  </p>
-                </div>
-                <div class="p-5 flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amberInk/75 mt-2 shrink-0" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Ùn tắc giao thông, ngập úng và ô nhiễm môi trường ảnh hưởng đến đời sống người dân
-                  </p>
-                </div>
-                <div class="p-5 flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amberInk/75 mt-2 shrink-0" aria-hidden="true"></span>
-                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
-                    Tỷ lệ trường đạt chuẩn quốc gia ở cả 4 cấp học còn dưới kế hoạch
-                  </p>
-                </div>
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Tỷ lệ đóng góp của năng suất các nhân tố tổng hợp vào tăng trưởng GRDP ước đạt 54,3%,
+                  thấp hơn mục tiêu khoảng 60%
+                </p>
+              </div>
+
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Chậm cụ thể hóa cơ chế, chính sách và tháo gỡ vướng mắc cho các dự án
+                </p>
+              </div>
+
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Chưa kịp thời ban hành một số văn bản thi hành Luật Phát triển đô thị và xử lý văn
+                  bản sau sắp xếp đơn vị hành chính
+                </p>
+              </div>
+
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Chưa đồng bộ trong phân cấp, ủy quyền, bố trí nhân lực, liên thông dữ liệu và phối
+                  hợp giải quyết thủ tục
+                </p>
+              </div>
+
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Ùn tắc giao thông, ngập úng và ô nhiễm môi trường ảnh hưởng đến đời sống người dân
+                </p>
+              </div>
+
+              <div class="bg-white border border-amber-500/45 border-l-4 border-l-amber-600 rounded-lg px-5 py-3.5">
+                <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
+                  Tỷ lệ trường đạt chuẩn quốc gia ở cả 4 cấp học còn dưới kế hoạch
+                </p>
               </div>
             </div>
 
             <!-- Right 5 Columns: Secretary's Directives to Overcome Bottlenecks -->
-            <aside class="lg:col-span-5 bg-stoneTint border border-hairline rounded-lg p-6 sm:p-8 reveal-block">
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mb-5 leading-snug">
-                Nâng cao trách nhiệm hướng dẫn, thiết lập đường dây nóng và chủ động từ cơ sở
-              </h3>
+            <aside class="lg:col-span-5 bg-[#D7E5F6] border border-[#BDD3EE] rounded-lg p-6 sm:p-8 reveal-block">
               <p class="text-sm sm:text-[15.5px] text-graphite leading-[1.8]">
                 Để khắc phục những hạn chế, khó khăn, Bí thư Trần Lưu Quang đề nghị các sở, ngành nâng
                 cao trách nhiệm hướng dẫn, chủ động hỗ trợ địa phương, kể cả đối với những nội dung
@@ -1390,19 +1450,55 @@
               </p>
             </aside>
           </div>
+          </div>
         </div>
+
+        <figure class="reveal-block bg-transparent py-8 md:py-10">
+          <div class="relative w-full overflow-hidden bg-transparent">
+            <img
+              src="/assets/aistudio/Tru__so___UBND_TPHCM_-_a_nh_Hoa_ng_Trie__u_1_acee527b.jpg"
+              alt="Trụ sở UBND TPHCM"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+              onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/Tru__so___UBND_TPHCM_-_a_nh_Hoa_ng_Trie__u_1_acee527b.jpg';return;}this.style.display='none';"
+            />
+          </div>
+          <figcaption class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs font-serif italic text-muted mt-2.5 text-right">
+            Trụ sở UBND TPHCM. Ảnh: HOÀNG TRIỀU
+          </figcaption>
+        </figure>
       </section>
 
       <!-- =================================================================== -->
       <!-- SECTION 04: NĂM 2027 - CỘNG SỨC, ĐỒNG LÒNG, CÙNG TĂNG TỐC           -->
       <!-- =================================================================== -->
-      <section id="nam-2027" class="py-14 md:py-20 bg-white border-b border-hairline">
+      <section id="nam-2027" class="py-14 md:py-20 bg-[#359ed5] border-b border-hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Section Header -->
-          <div class="max-w-5xl mb-10 reveal-block">
-            <h2 class="stit-heading text-2xl sm:text-3xl lg:text-[2.15rem]">
-              <span class="stit-line" aria-hidden="true"></span>
-              <span>Năm 2027: Cộng sức, <span class="whitespace-nowrap">đồng lòng,</span><br class="hidden sm:inline" /> cùng tăng tốc</span>
+          <div class="mb-10 reveal-block">
+            <h2 class="stit1-banner stit1-banner--cyan uppercase font-extrabold text-white text-xl sm:text-3xl lg:text-[2.2rem] tracking-[0.025em] leading-[1.45] headline-balance">
+              <span class="stit1-icon-box" aria-hidden="true">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none">
+                  <rect class="stit1-growth-bar stit1-growth-bar--1" x="4" y="20" width="4.5" height="8" rx="1.2" fill="#CCFBF1" />
+                  <rect class="stit1-growth-bar stit1-growth-bar--2" x="11.5" y="15" width="4.5" height="13" rx="1.2" fill="#E0F7FA" />
+                  <rect class="stit1-growth-bar stit1-growth-bar--3" x="19" y="10" width="4.5" height="18" rx="1.2" fill="#FFFFFF" />
+                  <path
+                    class="stit1-growth-arrow"
+                    d="M5 15.5L13 9.5L18.5 12.5L27 4.5M27 4.5H21.5M27 4.5V10"
+                    stroke="#FFE066"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="stit1-text-mask">
+                <span class="stit1-rise-text">
+                  <span class="text-[#FFE066]">Năm 2027:</span> Cộng sức, đồng lòng, cùng tăng tốc
+                </span>
+              </span>
             </h2>
           </div>
 
@@ -1416,22 +1512,22 @@
           </div>
 
           <!-- Quote 1 with Portrait of Secretary Trần Lưu Quang -->
-          <blockquote class="reveal-block py-8 mb-12 border-t border-b border-stone-300">
+          <blockquote class="reveal-block py-8 mb-12 border-t border-b border-white/30">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-7">
-                <p class="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed">
+                <p class="font-serif italic text-xl sm:text-2xl text-white leading-relaxed">
                   “Năm 2027 là thời điểm tăng tốc thực hiện các mục tiêu phát triển. TPHCM cần phát huy
                   tinh thần trách nhiệm, phối hợp đồng bộ và khai thác hiệu quả nguồn lực để vừa thúc đẩy
                   tăng trưởng, vừa bảo đảm ổn định, nâng cao đời sống người dân.”
                 </p>
-                <footer class="mt-4 text-xs sm:text-sm font-medium text-muted">
-                  Trích phát biểu của <span class="text-ink font-semibold">Bí thư Thành ủy TPHCM Trần Lưu Quang</span>
+                <footer class="mt-4 text-xs sm:text-sm font-medium text-white/85">
+                  Trích phát biểu của <span class="text-white font-semibold">Bí thư Thành ủy TPHCM Trần Lưu Quang</span>
                 </footer>
               </div>
 
               <figure class="lg:col-span-5">
                 <div
-                  class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline media-fallback-skyline"
+                  class="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-transparent"
                 >
                   <img
                     src="/assets/aistudio/B__th__Th_nh__y_TPHCM_Tr_n_L_u_Quang.jpg_b6f97ce9_b6f97ce9.jpg"
@@ -1453,57 +1549,166 @@
             </div>
           </blockquote>
 
-          <!-- 5 Strategic Goals ("Mục tiêu") -->
-          <div class="reveal-block mb-12">
-            <h3 class="font-serif text-2xl font-bold text-ink mb-6">Mục tiêu trọng tâm</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-              <div class="bg-[#EAF2FC] border border-[#C5DAF6] rounded-lg p-5 flex items-center">
-                <p class="text-sm text-ink leading-relaxed">
-                  Tăng tốc thực hiện Nghị quyết Đại hội XIV của Đảng và Nghị quyết Đại hội đại biểu
-                  Đảng bộ Thành phố lần thứ I
-                </p>
-              </div>
-              <div class="bg-[#FCEEEF] border border-[#F3C9CD] rounded-lg p-5 flex items-center">
-                <p class="text-sm text-ink leading-relaxed">
-                  Xây dựng Đảng bộ và hệ thống chính trị trong sạch, vững mạnh, nâng cao hiệu lực,
-                  hiệu quả hoạt động của chính quyền địa phương hai cấp
-                </p>
-              </div>
-              <div class="bg-[#E8F6EE] border border-[#BFE3CE] rounded-lg p-5 flex items-center">
-                <p class="text-sm text-ink leading-relaxed">
-                  Phát huy cơ chế đặc thù, khơi thông nguồn lực, thúc đẩy tăng trưởng nhanh, bền vững
-                  gắn với đổi mới sáng tạo và chuyển đổi số
-                </p>
-              </div>
-              <div class="bg-[#FEF5E4] border border-[#F6DCB0] rounded-lg p-5 flex items-center">
-                <p class="text-sm text-ink leading-relaxed">
-                  Phát triển văn hóa, bảo đảm an sinh xã hội, bảo vệ môi trường, nâng cao chất lượng
-                  sống của Nhân dân
-                </p>
-              </div>
-              <div class="bg-[#F0EFFB] border border-[#D3D0F2] rounded-lg p-5 flex items-center">
-                <p class="text-sm text-ink leading-relaxed">
-                  Giữ vững quốc phòng, an ninh, nâng cao hiệu quả đối ngoại và hội nhập quốc tế
-                </p>
+          <!-- 5 Strategic Goals ("Mục tiêu") — Arched Infographic -->
+          <div class="reveal-block mb-14">
+            <h3 class="font-serif text-2xl font-bold text-white mb-8">Mục tiêu trọng tâm</h3>
+            <div class="relative">
+              <!-- Curved Dashed Arch Connector (Desktop) -->
+              <svg
+                class="hidden lg:block pointer-events-none absolute inset-x-0 top-[273px] w-full h-[116px]"
+                viewBox="0 0 1000 116"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 93.4 96 Q 500 -56 906.6 96"
+                  stroke="rgba(255, 255, 255, 0.72)"
+                  stroke-width="2.2"
+                  stroke-dasharray="7 6"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-5 items-start">
+                <!-- Goal 1: Lime Green -->
+                <div class="goal-arch-item lg:mt-[76px]">
+                  <div class="goal-arch-card">
+                    <p class="text-[13.5px] sm:text-sm text-ink leading-relaxed">
+                      Tăng tốc thực hiện Nghị quyết Đại hội XIV của Đảng và Nghị quyết Đại hội đại biểu
+                      Đảng bộ Thành phố lần thứ I
+                    </p>
+                  </div>
+                  <div class="goal-arch-hex" aria-hidden="true">
+                    <svg class="w-full h-full block" viewBox="0 0 64 56" fill="none">
+                      <path
+                        d="M 21 4 L 43 4 Q 47.5 4 49.8 7.8 L 58.2 24.2 Q 60.5 28 58.2 31.8 L 49.8 48.2 Q 47.5 52 43 52 L 21 52 Q 16.5 52 14.2 48.2 L 5.8 31.8 Q 3.5 28 5.8 24.2 L 14.2 7.8 Q 16.5 4 21 4 Z"
+                        fill="#84CC35"
+                        stroke="#ffffff"
+                        stroke-width="2.2"
+                      />
+                    </svg>
+                  </div>
+                  <svg class="w-3.5 h-7 mt-1" viewBox="0 0 14 28" fill="none" aria-hidden="true">
+                    <path d="M7 1V23M7 23L2.5 18M7 23L11.5 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="goal-arch-dot mt-1" style="background: #84CC35;" aria-hidden="true"></span>
+                </div>
+
+                <!-- Goal 2: Emerald Teal -->
+                <div class="goal-arch-item lg:mt-[19px]">
+                  <div class="goal-arch-card">
+                    <p class="text-[13.5px] sm:text-sm text-ink leading-relaxed">
+                      Xây dựng Đảng bộ và hệ thống chính trị trong sạch, vững mạnh, nâng cao hiệu lực,
+                      hiệu quả hoạt động của chính quyền địa phương hai cấp
+                    </p>
+                  </div>
+                  <div class="goal-arch-hex" aria-hidden="true">
+                    <svg class="w-full h-full block" viewBox="0 0 64 56" fill="none">
+                      <path
+                        d="M 21 4 L 43 4 Q 47.5 4 49.8 7.8 L 58.2 24.2 Q 60.5 28 58.2 31.8 L 49.8 48.2 Q 47.5 52 43 52 L 21 52 Q 16.5 52 14.2 48.2 L 5.8 31.8 Q 3.5 28 5.8 24.2 L 14.2 7.8 Q 16.5 4 21 4 Z"
+                        fill="#05B384"
+                        stroke="#ffffff"
+                        stroke-width="2.2"
+                      />
+                    </svg>
+                  </div>
+                  <svg class="w-3.5 h-7 mt-1" viewBox="0 0 14 28" fill="none" aria-hidden="true">
+                    <path d="M7 1V23M7 23L2.5 18M7 23L11.5 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="goal-arch-dot mt-1" style="background: #05B384;" aria-hidden="true"></span>
+                </div>
+
+                <!-- Goal 3: Cyan-Teal Peak -->
+                <div class="goal-arch-item lg:mt-0">
+                  <div class="goal-arch-card">
+                    <p class="text-[13.5px] sm:text-sm text-ink leading-relaxed">
+                      Phát huy cơ chế đặc thù, khơi thông nguồn lực, thúc đẩy tăng trưởng nhanh, bền vững
+                      gắn với đổi mới sáng tạo và chuyển đổi số
+                    </p>
+                  </div>
+                  <div class="goal-arch-hex" aria-hidden="true">
+                    <svg class="w-full h-full block" viewBox="0 0 64 56" fill="none">
+                      <path
+                        d="M 21 4 L 43 4 Q 47.5 4 49.8 7.8 L 58.2 24.2 Q 60.5 28 58.2 31.8 L 49.8 48.2 Q 47.5 52 43 52 L 21 52 Q 16.5 52 14.2 48.2 L 5.8 31.8 Q 3.5 28 5.8 24.2 L 14.2 7.8 Q 16.5 4 21 4 Z"
+                        fill="#0F8BA8"
+                        stroke="#ffffff"
+                        stroke-width="2.2"
+                      />
+                    </svg>
+                  </div>
+                  <svg class="w-3.5 h-7 mt-1" viewBox="0 0 14 28" fill="none" aria-hidden="true">
+                    <path d="M7 1V23M7 23L2.5 18M7 23L11.5 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="goal-arch-dot mt-1" style="background: #0F8BA8;" aria-hidden="true"></span>
+                </div>
+
+                <!-- Goal 4: Bright Royal Blue -->
+                <div class="goal-arch-item lg:mt-[19px]">
+                  <div class="goal-arch-card">
+                    <p class="text-[13.5px] sm:text-sm text-ink leading-relaxed">
+                      Phát triển văn hóa, bảo đảm an sinh xã hội, bảo vệ môi trường, nâng cao chất lượng
+                      sống của Nhân dân
+                    </p>
+                  </div>
+                  <div class="goal-arch-hex" aria-hidden="true">
+                    <svg class="w-full h-full block" viewBox="0 0 64 56" fill="none">
+                      <path
+                        d="M 21 4 L 43 4 Q 47.5 4 49.8 7.8 L 58.2 24.2 Q 60.5 28 58.2 31.8 L 49.8 48.2 Q 47.5 52 43 52 L 21 52 Q 16.5 52 14.2 48.2 L 5.8 31.8 Q 3.5 28 5.8 24.2 L 14.2 7.8 Q 16.5 4 21 4 Z"
+                        fill="#2574F5"
+                        stroke="#ffffff"
+                        stroke-width="2.2"
+                      />
+                    </svg>
+                  </div>
+                  <svg class="w-3.5 h-7 mt-1" viewBox="0 0 14 28" fill="none" aria-hidden="true">
+                    <path d="M7 1V23M7 23L2.5 18M7 23L11.5 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="goal-arch-dot mt-1" style="background: #2574F5;" aria-hidden="true"></span>
+                </div>
+
+                <!-- Goal 5: Deep Cobalt Blue -->
+                <div class="goal-arch-item lg:mt-[76px]">
+                  <div class="goal-arch-card">
+                    <p class="text-[13.5px] sm:text-sm text-ink leading-relaxed">
+                      Giữ vững quốc phòng, an ninh, nâng cao hiệu quả đối ngoại và hội nhập quốc tế
+                    </p>
+                  </div>
+                  <div class="goal-arch-hex" aria-hidden="true">
+                    <svg class="w-full h-full block" viewBox="0 0 64 56" fill="none">
+                      <path
+                        d="M 21 4 L 43 4 Q 47.5 4 49.8 7.8 L 58.2 24.2 Q 60.5 28 58.2 31.8 L 49.8 48.2 Q 47.5 52 43 52 L 21 52 Q 16.5 52 14.2 48.2 L 5.8 31.8 Q 3.5 28 5.8 24.2 L 14.2 7.8 Q 16.5 4 21 4 Z"
+                        fill="#1F54B8"
+                        stroke="#ffffff"
+                        stroke-width="2.2"
+                      />
+                    </svg>
+                  </div>
+                  <svg class="w-3.5 h-7 mt-1" viewBox="0 0 14 28" fill="none" aria-hidden="true">
+                    <path d="M7 1V23M7 23L2.5 18M7 23L11.5 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="goal-arch-dot mt-1" style="background: #1F54B8;" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Quote 2 -->
           <blockquote class="reveal-block py-8 mb-8 max-w-4xl mx-auto text-center">
-            <p class="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed">
+            <p class="font-serif italic text-xl sm:text-2xl text-white leading-relaxed">
               “Năm 2027 phải là năm tăng tốc, chuyển biến quyết liệt, không còn thời gian thử nghiệm.
               Các cấp, các ngành, các địa phương thay đổi cách đặt vấn đề, không dừng ở câu hỏi “có làm
               được không” mà phải tập trung tìm lời giải cho việc thực hiện mục tiêu.”
             </p>
-            <footer class="mt-4 text-xs sm:text-sm font-medium text-muted">
-              Trích phát biểu của <span class="text-ink font-semibold">Bí thư Thành ủy TPHCM Trần Lưu Quang</span>
+            <footer class="mt-4 text-xs sm:text-sm font-medium text-white/85">
+              Trích phát biểu của <span class="text-white font-semibold">Bí thư Thành ủy TPHCM Trần Lưu Quang</span>
             </footer>
           </blockquote>
 
           <!-- Aerial Photo of Kênh Nhiêu Lộc - Thị Nghè & HCMC Skyline -->
           <figure class="reveal-block mb-14">
-            <div class="relative w-full overflow-hidden rounded-lg border border-hairline media-fallback-urban">
+            <div class="relative w-full overflow-hidden rounded-lg bg-transparent">
               <img
                 src="/assets/aistudio/Ke_nh_Nhie_u_Lo__c_-_Thi__Nghe__da_i_ga__n_10_km__cha_y_qua_ca_c_Qua__n_1__3__Bi_nh_Tha_nh__Phu__Nhua__n__Ta_n_Bi_nh___o___ra_so_ng_Sa_i_Go_n_-_a_nh_Hoa_ng_Trie__u2_7ba9d2cc.jpg"
                 alt="Toàn cảnh kênh Nhiêu Lộc - Thị Nghè uốn lượn giữa không gian đô thị xanh của TPHCM"
@@ -1512,7 +1717,7 @@
                 onerror="this.style.display='none';"
               />
             </div>
-            <figcaption class="text-xs font-serif italic text-muted mt-2.5 text-right">
+            <figcaption class="text-xs font-serif italic text-white/85 mt-2.5 text-right">
               Ảnh: HOÀNG TRIỀU
             </figcaption>
           </figure>
@@ -1523,7 +1728,7 @@
           <div id="chi-tieu-27" class="reveal-block">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
               <div>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
                   27 chỉ tiêu chủ yếu
                 </h3>
               </div>
@@ -1599,12 +1804,12 @@
             </div>
 
             <!-- Live Filter Status Metadata -->
-            <div class="flex items-center justify-between text-xs text-muted mb-5">
+            <div class="flex items-center justify-between text-xs text-white/90 mb-5">
               <span id="target-count-status">Đang hiển thị 27 / 27 chỉ tiêu chủ yếu</span>
               <button
                 id="reset-target-filter"
                 type="button"
-                class="hidden text-crimson font-semibold hover:underline"
+                class="hidden text-[#FFE066] font-semibold hover:underline"
               >
                 Xóa bộ lọc
               </button>
@@ -1674,21 +1879,14 @@
 
           <!-- Can Gio Mangrove Aerial Photo -->
           <figure class="reveal-block mb-10">
-            <div class="relative w-full overflow-hidden rounded-lg border border-hairline media-fallback-cangio">
+            <div class="relative w-full overflow-hidden rounded-lg bg-transparent">
               <img
                 src="/assets/aistudio/Huy_n_C_n_Gi__11_61715085.jpg"
                 alt="Toàn cảnh Khu dự trữ sinh quyển rừng ngập mặn Cần Giờ nhìn từ trên cao"
                 referrerpolicy="no-referrer"
                 class="w-full h-auto block"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                onerror="this.style.display='none';"
               />
-              <div
-                style="display: none"
-                class="min-h-[260px] flex-col items-center justify-center p-8 text-center text-white/90"
-              >
-                <span class="font-serif text-2xl font-semibold">Khu dự trữ sinh quyển thế giới Cần Giờ</span>
-                <span class="text-sm text-white/75 mt-1">70.435 ha · Du lịch sinh thái rừng ngập mặn và du lịch biển</span>
-              </div>
             </div>
           </figure>
 
