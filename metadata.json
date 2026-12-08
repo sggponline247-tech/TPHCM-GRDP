@@ -1,0 +1,6 @@
+{
+  "name": "TPHCM 2026–2027: Thu ngân sách vượt 1 triệu tỷ đồng & 27 chỉ tiêu tăng tốc",
+  "description": "Infographic động tổng hợp kết quả kinh tế - xã hội TPHCM năm 2026, biểu đồ so sánh 2022–2026, 27 chỉ tiêu chủ yếu năm 2027 và định hướng Khu du lịch quốc gia Cần Giờ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
