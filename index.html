@@ -196,6 +196,13 @@
         line-height: 1.65 !important;
       }
 
+      .stit-heading-serif {
+        font-family: 'Playfair Display', Georgia, serif;
+        letter-spacing: 0.015em;
+        word-spacing: normal;
+        font-kerning: normal;
+      }
+
       .stit-line {
         position: relative;
         width: 4px;
@@ -538,6 +545,126 @@
         flex-shrink: 0;
       }
 
+      /* Layered Hexagonal Tree Infographic (Bộ ba định hướng chiến lược) */
+      .hex-tree-shell {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .hex-banner-wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.13));
+      }
+
+      .hex-banner-outer {
+        position: relative;
+        padding: 13px 18px;
+        background: linear-gradient(180deg, #5ab5c2 0%, #2d9cae 56%, #228496 100%);
+        clip-path: polygon(
+          22px 0%,
+          calc(100% - 22px) 0%,
+          100% 50%,
+          calc(100% - 22px) 100%,
+          22px 100%,
+          0% 50%
+        );
+      }
+
+      .hex-banner-inner-wrap {
+        filter: drop-shadow(-3px 6px 6px rgba(10, 52, 62, 0.28));
+      }
+
+      .hex-banner-inner {
+        background: linear-gradient(170deg, #ffffff 0%, #ffffff 78%, #f4f7fa 100%);
+        padding: 1.35rem 2rem;
+        text-align: center;
+        clip-path: polygon(
+          18px 0%,
+          calc(100% - 18px) 0%,
+          100% 50%,
+          calc(100% - 18px) 100%,
+          18px 100%,
+          0% 50%
+        );
+      }
+
+      @media (min-width: 640px) {
+        .hex-banner-outer {
+          padding: 15px 22px;
+          clip-path: polygon(
+            48px 0%,
+            calc(100% - 48px) 0%,
+            100% 50%,
+            calc(100% - 48px) 100%,
+            48px 100%,
+            0% 50%
+          );
+        }
+
+        .hex-banner-inner {
+          padding: 1.75rem 4rem;
+          clip-path: polygon(
+            38px 0%,
+            calc(100% - 38px) 0%,
+            100% 50%,
+            calc(100% - 38px) 100%,
+            38px 100%,
+            0% 50%
+          );
+        }
+      }
+
+      .hex-node-wrap {
+        position: relative;
+        width: min(278px, 92%);
+        aspect-ratio: 278 / 244;
+        filter: drop-shadow(0 12px 16px rgba(15, 23, 42, 0.14));
+        transition: transform 0.3s var(--ease-editorial);
+      }
+
+      .hex-node-wrap:hover {
+        transform: translateY(-5px);
+      }
+
+      .hex-node-outer {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      }
+
+      .hex-node--orange {
+        background: linear-gradient(155deg, #f8b65c 0%, #ef9e3a 58%, #e08823 100%);
+      }
+
+      .hex-node--blue {
+        background: linear-gradient(155deg, #4ab3d5 0%, #2d9abe 58%, #1e82a5 100%);
+      }
+
+      .hex-node--green {
+        background: linear-gradient(155deg, #b8cf72 0%, #a0b955 58%, #8aa53e 100%);
+      }
+
+      .hex-node-inner-wrap {
+        position: absolute;
+        inset: 14px 16px;
+        filter: drop-shadow(-3px 6px 6px rgba(15, 23, 42, 0.25));
+      }
+
+      .hex-node-inner {
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        background: linear-gradient(160deg, #ffffff 0%, #ffffff 74%, #f3f6f9 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 18px 28px;
+      }
+
       /* Reduced motion accessibility */
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -842,25 +969,11 @@
 
           <!-- Highlight Feature: Tỷ lệ đóng góp cao nhất -->
           <div class="reveal-block mt-10 bg-[#BFD5F1] border border-[#9EBCE6] rounded-lg p-6 sm:p-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-7">
-                <p class="font-serif text-lg sm:text-xl text-ink leading-relaxed">
-                  Bí thư Thành ủy TPHCM Trần Lưu Quang nhận định: Tổng thu ngân sách cả nước đạt khoảng
-                  3.047.000 tỷ đồng, trong đó TPHCM đóng góp khoảng 32,8%. Đây là tỷ lệ cao nhất từ
-                  trước đến nay.
-                </p>
-              </div>
-              <div class="lg:col-span-5">
-                <div class="h-8 w-full bg-white border border-[#9EBCE6] rounded-md overflow-hidden flex">
-                  <div
-                    class="meter-fill h-full bg-crimson flex items-center justify-center text-xs font-mono font-semibold text-white"
-                    style="--target-scale: 1; width: 32.8%"
-                  >
-                    32,8%
-                  </div>
-                </div>
-              </div>
-            </div>
+            <p class="font-serif text-lg sm:text-xl text-ink leading-relaxed">
+              Bí thư Thành ủy TPHCM Trần Lưu Quang nhận định: Tổng thu ngân sách cả nước đạt khoảng
+              3.047.000 tỷ đồng, trong đó TPHCM đóng góp khoảng 32,8%. Đây là tỷ lệ cao nhất từ
+              trước đến nay.
+            </p>
           </div>
 
           <figure class="reveal-block mt-10">
@@ -891,43 +1004,104 @@
 
           <!-- Bộ ba định hướng -->
           <div class="reveal-block mt-14 pt-12 border-t border-hairline">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              <div class="lg:col-span-5">
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-4">
-                  Bộ ba định hướng chiến lược
-                </h3>
-                <p class="text-sm sm:text-[15.5px] text-graphite leading-relaxed">
-                  Cơ sở quan trọng để triển khai nhiệm vụ trong giai đoạn tiếp theo, tạo cơ chế vượt
-                  trội so với trước đây và nhiều địa phương khác, tạo cơ sở để Thành phố khơi thông
-                  nguồn lực, đổi mới mô hình tăng trưởng và nâng cao hiệu quả quản trị đô thị.
-                </p>
+            <div class="hex-tree-shell">
+              <!-- Top Wide Layered Hexagon Banner -->
+              <div class="hex-banner-wrap">
+                <div class="hex-banner-outer">
+                  <div class="hex-banner-inner-wrap">
+                    <div class="hex-banner-inner">
+                      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1B7B8C] mb-3">
+                        Bộ ba định hướng chiến lược
+                      </h3>
+                      <p class="text-sm sm:text-[15.5px] text-graphite leading-relaxed max-w-2xl mx-auto">
+                        Cơ sở quan trọng để triển khai nhiệm vụ trong giai đoạn tiếp theo, tạo cơ chế vượt
+                        trội so với trước đây và nhiều địa phương khác, tạo cơ sở để Thành phố khơi thông
+                        nguồn lực, đổi mới mô hình tăng trưởng và nâng cao hiệu quả quản trị đô thị.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
-                <div class="bg-[#FDECEB] border border-crimson/25 rounded-lg p-6 flex flex-col justify-between">
-                  <span class="font-mono text-xs font-semibold text-crimson">01</span>
-                  <div class="mt-6">
-                    <h4 class="font-serif text-lg font-bold text-ink leading-snug">
-                      Nghị quyết số 09-NQ/TW của Bộ Chính trị
-                    </h4>
+              <!-- Branching Connector Tree (Desktop / Tablet) -->
+              <div class="hidden md:block w-full my-1" aria-hidden="true">
+                <svg
+                  class="w-full h-auto block"
+                  viewBox="0 0 960 92"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Branch paths -->
+                  <path
+                    d="M 436 16 L 436 36 Q 436 48 424 48 L 172 48 Q 160 48 160 60 L 160 92"
+                    stroke="#858F9B"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 480 16 L 480 92"
+                    stroke="#858F9B"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 524 16 L 524 36 Q 524 48 536 48 L 788 48 Q 800 48 800 60 L 800 92"
+                    stroke="#858F9B"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                  />
+                  <!-- Three colored origin dots -->
+                  <circle cx="436" cy="11" r="5.5" fill="#F29E39" />
+                  <circle cx="480" cy="11" r="5.5" fill="#2D9ABE" />
+                  <circle cx="524" cy="11" r="5.5" fill="#A0B955" />
+                </svg>
+              </div>
+
+              <!-- Mobile 3-dot Divider -->
+              <div class="flex md:hidden items-center justify-center gap-3 my-5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F29E39]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2D9ABE]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#A0B955]"></span>
+              </div>
+
+              <!-- 3 Bottom Layered Hexagons -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 items-center justify-items-center">
+                <!-- Hex 01: Orange -->
+                <div class="hex-node-wrap">
+                  <div class="hex-node-outer hex-node--orange">
+                    <div class="hex-node-inner-wrap">
+                      <div class="hex-node-inner">
+                        <h4 class="font-serif text-[15.5px] sm:text-[16.5px] font-bold text-ink leading-snug">
+                          Nghị quyết số 09-NQ/TW của Bộ Chính trị
+                        </h4>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="bg-[#E8F0FA] border border-lapis/25 rounded-lg p-6 flex flex-col justify-between">
-                  <span class="font-mono text-xs font-semibold text-lapis">02</span>
-                  <div class="mt-6">
-                    <h4 class="font-serif text-lg font-bold text-ink leading-snug">
-                      Luật Phát triển đô thị
-                    </h4>
+                <!-- Hex 02: Blue -->
+                <div class="hex-node-wrap">
+                  <div class="hex-node-outer hex-node--blue">
+                    <div class="hex-node-inner-wrap">
+                      <div class="hex-node-inner">
+                        <h4 class="font-serif text-[16px] sm:text-[17px] font-bold text-ink leading-snug">
+                          Luật Phát triển đô thị
+                        </h4>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="bg-[#E6F4EC] border border-forest/25 rounded-lg p-6 flex flex-col justify-between">
-                  <span class="font-mono text-xs font-semibold text-forest">03</span>
-                  <div class="mt-6">
-                    <h4 class="font-serif text-lg font-bold text-ink leading-snug">
-                      Quy hoạch tổng thể TPHCM thời kỳ 2025 - 2050, tầm nhìn 100 năm
-                    </h4>
+                <!-- Hex 03: Olive Green -->
+                <div class="hex-node-wrap">
+                  <div class="hex-node-outer hex-node--green">
+                    <div class="hex-node-inner-wrap">
+                      <div class="hex-node-inner">
+                        <h4 class="font-serif text-[14.5px] sm:text-[15.5px] font-bold text-ink leading-snug">
+                          Quy hoạch tổng thể TPHCM thời kỳ 2025 - 2050, tầm nhìn 100 năm
+                        </h4>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -950,9 +1124,6 @@
           <div class="reveal-block mt-14 pt-12 border-t border-hairline">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
               <div class="lg:col-span-7">
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-4 headline-balance">
-                  Phát triển toàn diện: Từ đổi mới sáng tạo đến an sinh xã hội
-                </h3>
                 <p class="text-[15.5px] text-graphite leading-relaxed max-w-prose">
                   Bên cạnh sự tăng trưởng về kinh tế, đầu tư, trong năm 2026, TPHCM đạt được sự phát
                   triển toàn diện về nhiều mặt: giáo dục, y tế, văn hoá, an sinh xã hội, an ninh -
@@ -1089,7 +1260,7 @@
       <section id="kho-khan" class="py-14 md:py-20 border-b border-hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="max-w-4xl mb-10 reveal-block">
-            <h2 class="stit-heading text-2xl sm:text-3xl lg:text-[2.15rem] headline-balance">
+            <h2 class="stit-heading stit-heading-serif text-2xl sm:text-3xl headline-balance">
               <span class="stit-line" aria-hidden="true"></span>
               <span>Khó khăn, hạn chế</span>
             </h2>
@@ -1098,36 +1269,16 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <!-- Left 7 Columns: Quantitative Gaps + All 7 Verbatim Bullet Points -->
             <div class="lg:col-span-7 space-y-6 reveal-block">
-              <!-- Visual Comparison Meters for the 2 Shortfalls -->
+              <!-- 2 Quantitative Shortfall Cards -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="bg-white border border-hairline rounded-lg p-5">
-                  <p class="text-xs font-medium text-muted mb-2">Vốn đầu tư toàn xã hội / GRDP</p>
-                  <div class="flex items-baseline justify-between mb-2">
-                    <span class="font-mono text-2xl font-semibold text-amberInk tabular-nums">
-                      <span class="count-up" data-target="23.9" data-decimals="1" data-suffix="%">23,9%</span>
-                    </span>
-                    <span class="font-mono text-xs text-muted tabular-nums">Mục tiêu: ~30%</span>
-                  </div>
-                  <div class="relative h-2 bg-stoneTint rounded-full overflow-hidden" aria-hidden="true">
-                    <div class="meter-fill h-full bg-amber-700 rounded-full" style="--target-scale: 0.796"></div>
-                  </div>
-                  <p class="text-xs text-graphite mt-3 leading-relaxed">
+                <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
                     Huy động vốn đầu tư toàn xã hội ước chiếm 23,9% GRDP, thấp hơn mục tiêu khoảng 30%
                   </p>
                 </div>
 
-                <div class="bg-white border border-hairline rounded-lg p-5">
-                  <p class="text-xs font-medium text-muted mb-2">Đóng góp TFP vào tăng trưởng GRDP</p>
-                  <div class="flex items-baseline justify-between mb-2">
-                    <span class="font-mono text-2xl font-semibold text-amberInk tabular-nums">
-                      <span class="count-up" data-target="54.3" data-decimals="1" data-suffix="%">54,3%</span>
-                    </span>
-                    <span class="font-mono text-xs text-muted tabular-nums">Mục tiêu: ~60%</span>
-                  </div>
-                  <div class="relative h-2 bg-stoneTint rounded-full overflow-hidden" aria-hidden="true">
-                    <div class="meter-fill h-full bg-amber-700 rounded-full" style="--target-scale: 0.905"></div>
-                  </div>
-                  <p class="text-xs text-graphite mt-3 leading-relaxed">
+                <div class="bg-white border border-hairline rounded-lg p-5 flex items-center">
+                  <p class="text-sm sm:text-[15px] text-graphite leading-relaxed">
                     Tỷ lệ đóng góp của năng suất các nhân tố tổng hợp vào tăng trưởng GRDP ước đạt 54,3%,
                     thấp hơn mục tiêu khoảng 60%
                   </p>
