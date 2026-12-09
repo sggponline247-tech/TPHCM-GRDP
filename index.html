@@ -753,6 +753,106 @@
         box-shadow: 0 4px 10px rgba(8, 47, 73, 0.26);
       }
 
+      /* Closing horizontal scrolling photo strip (seamless infinite marquee) */
+      .closing-gallery-viewport {
+        position: relative;
+        width: 100%;
+        overflow-x: clip;
+        overflow-y: visible;
+        padding: 2.75rem 0;
+      }
+
+      .closing-gallery-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        animation: closingGalleryScroll 34s linear infinite;
+      }
+
+      .closing-gallery-viewport:hover .closing-gallery-track,
+      .closing-gallery-viewport.is-paused .closing-gallery-track {
+        animation-play-state: paused;
+      }
+
+      .closing-gallery-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 768px) {
+        .closing-gallery-group {
+          gap: 1.25rem;
+          padding-right: 1.25rem;
+        }
+      }
+
+      .closing-gallery-item {
+        position: relative;
+        z-index: 1;
+        width: 280px;
+        flex-shrink: 0;
+        background: transparent;
+        cursor: pointer;
+        transform-origin: center center;
+        will-change: transform;
+        transition: transform 0.34s var(--ease-editorial);
+      }
+
+      @media (min-width: 640px) {
+        .closing-gallery-item {
+          width: 360px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .closing-gallery-item {
+          width: 440px;
+        }
+      }
+
+      .closing-gallery-item:hover,
+      .closing-gallery-item:focus-visible,
+      .closing-gallery-item.is-zoomed {
+        z-index: 30;
+        transform: scale(1.2);
+      }
+
+      .closing-gallery-media {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
+        border-radius: 0.65rem;
+        background: transparent;
+        transition: box-shadow 0.34s var(--ease-editorial);
+      }
+
+      .closing-gallery-item:hover .closing-gallery-media,
+      .closing-gallery-item:focus-visible .closing-gallery-media,
+      .closing-gallery-item.is-zoomed .closing-gallery-media {
+        box-shadow:
+          0 24px 48px -16px rgba(15, 23, 42, 0.38),
+          0 8px 18px -6px rgba(15, 23, 42, 0.18);
+      }
+
+      .closing-gallery-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      @keyframes closingGalleryScroll {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
       /* Reduced motion accessibility */
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -776,8 +876,15 @@
         }
         .stit-line::after,
         .cover-beam,
-        .stit1-growth-arrow {
+        .stit1-growth-arrow,
+        .closing-gallery-track {
           animation: none !important;
+        }
+        .closing-gallery-viewport {
+          overflow-x: auto;
+        }
+        .closing-gallery-group[aria-hidden='true'] {
+          display: none !important;
         }
         .stit-line::after,
         .cover-beam {
@@ -1993,6 +2100,139 @@
           </div>
         </div>
       </section>
+
+      <!-- =================================================================== -->
+      <!-- CLOSING HORIZONTAL SCROLLING PHOTO STRIP                            -->
+      <!-- =================================================================== -->
+      <section
+        id="hinh-anh-cuoi-bai"
+        aria-label="Hình ảnh hoạt động kinh tế, công nghệ cao và cảng biển TPHCM"
+        class="w-full py-10 md:py-14 bg-transparent"
+      >
+        <div class="closing-gallery-viewport">
+          <div class="closing-gallery-track">
+            <!-- Group 1 -->
+            <div class="closing-gallery-group">
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-1-1_72bc097e.jpg"
+                    alt="Bí thư Thành ủy TPHCM Trần Lưu Quang khảo sát nhà xưởng Công ty Realtime Robotics Việt Nam"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-1-1_72bc097e.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Bí thư Thành ủy TPHCM Trần Lưu Quang khảo sát nhà xưởng Công ty Realtime Robotics Việt Nam. Ảnh: VIỆT DŨNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-1_c1f2a5e6.jpg"
+                    alt="Xếp dỡ hàng hóa tại Cảng Quốc tế Tân Cảng - Cái Mép (TCIT), TPHCM"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-1_c1f2a5e6.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Xếp dỡ hàng hóa tại Cảng Quốc tế Tân Cảng - Cái Mép (TCIT), TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-2_d9d82807.jpg"
+                    alt="Khách tham quan tìm hiểu công nghệ sơn hiện đại tại Nhà máy NS BlueScope Việt Nam, Khu công nghiệp Phú Mỹ 1, phường Phú Mỹ, TPHCM"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-2_d9d82807.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Khách tham quan tìm hiểu công nghệ sơn hiện đại tại Nhà máy NS BlueScope Việt Nam, Khu công nghiệp Phú Mỹ 1, phường Phú Mỹ, TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-3-1_1c224f1d.jpg"
+                    alt="Công nhân vận hành, bảo đảm hoạt động của máy móc tại Trung tâm Đào tạo Khu Công nghệ cao TPHCM"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-3-1_1c224f1d.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Công nhân vận hành, bảo đảm hoạt động của máy móc tại Trung tâm Đào tạo Khu Công nghệ cao TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Group 2 (Seamless Loop Clone) -->
+            <div class="closing-gallery-group" aria-hidden="true">
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-1-1_72bc097e.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-1-1_72bc097e.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Bí thư Thành ủy TPHCM Trần Lưu Quang khảo sát nhà xưởng Công ty Realtime Robotics Việt Nam. Ảnh: VIỆT DŨNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-1_c1f2a5e6.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-1_c1f2a5e6.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Xếp dỡ hàng hóa tại Cảng Quốc tế Tân Cảng - Cái Mép (TCIT), TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-2_d9d82807.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-2_d9d82807.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Khách tham quan tìm hiểu công nghệ sơn hiện đại tại Nhà máy NS BlueScope Việt Nam, Khu công nghiệp Phú Mỹ 1, phường Phú Mỹ, TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+              <figure class="closing-gallery-item">
+                <div class="closing-gallery-media">
+                  <img
+                    src="/assets/aistudio/kinh_te-3-1_1c224f1d.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onerror="if(!this.dataset.triedPublic){this.dataset.triedPublic='1';this.src='./public/assets/aistudio/kinh_te-3-1_1c224f1d.jpg';return;}this.style.display='none';"
+                  />
+                </div>
+                <figcaption class="text-[13px] font-quote italic font-normal text-graphite mt-2.5 leading-relaxed">
+                  Công nhân vận hành, bảo đảm hoạt động của máy móc tại Trung tâm Đào tạo Khu Công nghệ cao TPHCM. Ảnh: HOÀNG HÙNG
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ===================================================================== -->
@@ -2826,6 +3066,34 @@
         }
 
         renderTargets();
+
+        // Touch/tap toggle support for 20% zoom on closing horizontal photo strip
+        const closingGalleryViewport = document.querySelector('.closing-gallery-viewport');
+        if (closingGalleryViewport) {
+          closingGalleryViewport.addEventListener('click', function (e) {
+            const item = e.target.closest('.closing-gallery-item');
+            if (!item) return;
+            const wasZoomed = item.classList.contains('is-zoomed');
+            closingGalleryViewport.querySelectorAll('.closing-gallery-item.is-zoomed').forEach((el) => {
+              el.classList.remove('is-zoomed');
+            });
+            if (!wasZoomed) {
+              item.classList.add('is-zoomed');
+              closingGalleryViewport.classList.add('is-paused');
+            } else {
+              closingGalleryViewport.classList.remove('is-paused');
+            }
+          });
+
+          document.addEventListener('click', function (e) {
+            if (!e.target.closest('.closing-gallery-viewport')) {
+              closingGalleryViewport.querySelectorAll('.closing-gallery-item.is-zoomed').forEach((el) => {
+                el.classList.remove('is-zoomed');
+              });
+              closingGalleryViewport.classList.remove('is-paused');
+            }
+          });
+        }
 
         /* -------------------------------------------------------------------
          * 7. READING PROGRESS BAR & ACTIVE SECTION NAV HIGHLIGHT
